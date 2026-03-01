@@ -1,0 +1,12 @@
+#!/bin/sh
+
+echo "I: running lintian on the package"
+echo ""
+echo "============================== LINTIAN RESULTS =============================="
+echo ""
+tput "smso"
+lintian --allow-root -I /tmp/buildd/*.changes 
+tput "rmso"
+echo ""
+echo "============================================================================="
+echo 

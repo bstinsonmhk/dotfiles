@@ -1,0 +1,49 @@
+*.foreground:   #C5C8C6
+*.background:   #1D1F21
+*.cursorColor:  #C5C8C6
+
+! Black/DarkGrey
+*.color0:       #1d1f21
+*.color8:       #969896
+
+! DarkGreen/Green
+*.color2:       #b5bd68
+*.color10:      #b5bd68
+
+! DarkRed/Red
+*.color1:       #CC6666
+*.color9:       #CC6666
+
+! DarkYellow/Yellow
+*.color3:       #F0C674
+*.color11:      #F0C674
+
+! DarkBlue/Blue
+*.color4:       #81a2be
+*.color12:      #81a2be
+
+! DarkMagenta/Magenta
+*.color5:       #b294bb
+*.color13:      #b294bb
+
+! DarkCyan/Cyan
+*.color6:       #8abeb7
+*.color14:      #8abeb7
+
+! LightGrey/White
+*.color7:       #C5C8C6
+*.color15:      #FFFFFF
+
+URxvt*scrollBar: false
+URxvt*font: xft:Source Code Pro for Powerline:medium:pixelsize=11
+URxvt*perl-ext-common: default,matcher
+URxvt*perl-ext: selection,mark-yank-urls
+URxvt*urlLauncher: /opt/chromium/chrome
+URxvt*depth: 0
+
+!-- Xft settings -- !
+Xft.dpi:        132
+Xft.antialias:  true
+Xft.rgba:       rgb
+Xft.hinting:    true
+Xft.hintstyle:  hintslight

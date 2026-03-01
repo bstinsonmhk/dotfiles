@@ -1,0 +1,13 @@
+.config/*
+.mutt/*.gpg
+.mutt/*.mailboxes
+*.pyc
+.vim/bundle/*/*
+.vim/view/*
+.vim/spell/*
+.xmonad/*
+.fonts/*
+.emacs.d/elpa
+*~
+.vim/undo
+.vim/plugged

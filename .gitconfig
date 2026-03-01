@@ -1,0 +1,31 @@
+[user]
+    name = Brian Stinson
+    email = brian@bstinson.com
+    #email = bstinson@redhat.com
+[push]
+	default = current
+[sendemail]
+	smtpserver = /usr/bin/msmtp
+[format]
+    pretty = fuller
+[credential "https://git.centos.org"]
+	username = bstinson
+[log]
+    decorate = full
+[color]
+	ui = true
+[credential]
+	helper = cache --timeout=604800
+[alias]
+    lg = log --graph --abbrev-commit --decorate --format=format:'%C(bold blue)%h%C(reset) - %C(bold cyan)%aD%C(reset) %C(bold green)(%ar)%C(reset)%C(bold yellow)%d%C(reset)%n''          %C(white)%s%C(reset) %C(dim white)- %an%C(reset)' --all
+    pr  = "!f() { git fetch -fu ${2:-$(git remote |grep ^upstream || echo origin)} refs/pull/$1/head:pr/$1 && git checkout pr/$1; }; f"
+    pr-clean = "!git for-each-ref refs/heads/pr/* --format='%(refname)' | while read ref ; do branch=${ref#refs/heads/} ; git branch -D $branch ; done"
+    mr  = "!f() { git fetch -fu ${2:-$(git remote |grep ^upstream || echo origin)} merge-requests/$1/head:mr/$1 && git checkout mr/$1; }; f"
+    mr-clean = "!git for-each-ref merge-requests/heads/* --format='%(refname)' | while read ref ; do branch=${ref#refs/heads/} ; git branch -D $branch ; done"
+    signoff-rebase = "!EDITOR='sed -i -re s/^pick/e/' sh -c 'git rebase -i $1 && while test -f .git/rebase-merge/interactive; do git commit --amend --signoff --no-edit && git rebase --continue; done' -"
+[commit]
+	verbose = true
+[pull]
+	rebase = true
+[init]
+	defaultBranch = main

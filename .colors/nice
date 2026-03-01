@@ -1,0 +1,20 @@
+*background:  #000000
+*foreground:  #d3d3d3
+*color0:      #000000
+*color1:      #ff8190
+*color2:      #aece92
+*color3:      #968a38
+*color4:      #8888d4
+*color5:      #963c59
+*color6:      #418179
+*color7:      #bebebe
+*color8:      #666666
+*color9:      #cf6171
+*color10:     #c5f779
+*color11:     #fff796
+*color12:     #4186be
+*color13:     #cf9ebe
+*color14:     #71bebe
+*color15:     #ffffff
+
+! vim: set ft=xdefaults:

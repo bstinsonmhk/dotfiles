@@ -1,0 +1,28 @@
+# Many thanks to http://www.kirya.net/articles/build-i386-packages-on-amd64/ for the skeleton configs
+
+UBUNTU_SUITES=("natty" "lucid" "jaunty" "hardy")
+
+UBUNTU_MIRROR="mirror.cis.ksu.edu"
+
+if [ -z "${DIST}" ] && [ -r "debian/changelog" ]; 
+then
+    DIST=$(dpkg-parsechangelog | awk '/^Distribution: / {print $2}')
+fi
+
+: ${DIST:="$(lsb_release --short --codename)"}
+: ${ARCH:="$(dpkg --print-architecture)"}
+
+BASEPATH="/var/cache/pbuilder/base-${DIST}_${ARCH}.cow"
+PDEBUILD_PBUILDER="cowbuilder"
+DEBBUILDOPTS="-d ${OPTS}"
+
+BUILDRESULT="/var/cache/pbuilder/outgoing/${DIST}"
+
+MIRRORSITE=http://mirror.cis.ksu.edu/ubuntu
+EXTRAPACKAGES="$EXTRAPACKAGES lintian"
+
+AUTO_DEBSIGN=yes
+
+HOOKDIR=${HOME}/.pbuilder/hooks/
+
+PKGNAME_LOGFILE_EXTENSION="_${ARCH}.build"

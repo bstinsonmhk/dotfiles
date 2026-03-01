@@ -1,0 +1,220 @@
+snippet sig
+	--
+	Brian Stinson
+	Network Specialist
+	Kansas State University Department of Mathematics
+	bstinson@ksu.edu | 785.532.0561
+
+snippet listsig
+	--
+	Brian Stinson
+	bstinson@ksu.edu | IRC: bstinson | Bitbucket/Twitter: bstinsonmhk
+
+snippet passwordemail
+	Greetings!
+	Your Math account has been approved. Please note the following username and
+	temporary password:
+
+	Username: ${1}
+	Password: ${2}
+
+	To set a permanent password, please see instructions at
+	http://www.math.ksu.edu/help/password.html
+
+	Please email help@math.ksu.edu with any questions or concerns.
+
+	Thank you!
+	--Brian Stinson
+	Mathematics Systems Administrator
+
+snippet survey
+	Hi ${1},
+
+	The department has received funds to replace most computers that are no longer
+	in warranty. Our records show that your ${2:desktop} is currently out of
+	warranty. Would you like to be included in the upcoming upgrade? Please
+	respond to <help@math.ksu.edu> by next Friday, April 5th. 
+
+	If you have any questions/concerns/software needs related to the upgrade
+	please let me know.
+
+	Thank you!
+	--Brian
+
+snippet reset
+	Greetings!
+	You are receiving this email because your Mathematics password has been
+	reset. Below is your temporary password and instructions for setting a
+	permanent one.
+
+	Temporary password: ${1}
+
+	To set a permanent password, please see the instructions at 
+	http://www.math.ksu.edu/help/password.html
+	
+	If you have any questions please email help@math.ksu.edu
+
+	Please note, sometimes it's hard to tell l (lowercase-ell), 1 (one), and I
+	(uppercase i) apart in your password. 
+
+snippet gtareset
+	Greetings!
+	You are receiving this email because your Mathematics password has been
+	reset. Below is your temporary password and instructions for setting a
+	permanent one.
+
+	Temporary password: ${1}
+
+	The best way to set your permanent password is to log into one of the
+	office computers and do the following:
+
+	- Click 'Applications' in the top-left corner
+	- Under 'System Tools' click 'Terminal'
+	- In the command prompt that appears, type 'passwd' (no quotes) and hit
+	  enter
+	- Enter your temporary password at the first prompt
+	- Enter your new password
+	- Enter your new password again to confirm 
+
+snippet password
+	Hi ${1},
+	Your mathematics account has been created! Please see the details below:
+	Username: ${2}
+	Password: ${3}
+	
+	You can use this password to login to Mathematics webmail at
+	http://math.ksu.edu/mail, mathunix, and the computers in the GTA offices. 
+	The best way to set your permanent password is to log into one of the GTA
+	office computers (in Cardwell 123,126,127 or 128) and do the following:
+
+	- Click 'Applications' in the top-left corner
+	- Under 'System Tools' click 'Terminal'
+	- In the command prompt that appears, type 'passwd' (no quotes) and hit
+	  enter
+	- Enter your temporary password at the first prompt
+	- Enter your new password 
+	- Enter your new password again to confirm
+
+	The GTA office computers can print to any of the department printers and
+	will have Matlab installed soon. Please check http://www.math.ksu.edu/help
+	for other information on computing resources in the department and for
+	instructions on how to create your personal webpage if you would like one.
+
+	Welcome to the Department!
+	-- Brian Stinson
+	Mathematics Network Specialist
+	help@math.ksu.edu
+
+snippet ci
+	Hi ${1}, 
+
+	I have your account created in the CI Infrastructure. You have ssh 
+	access to the project account ${2}@slave01.ci.centos.org
+	using your personal accounts through our jumphost (example:
+	${3}@jump.ci.centos.org). In the project homedir on the slave you'll
+	find the Jenkins credentials and Duffy API key.
+
+	If you need help configuring your ssh credentials, see 
+	http://wiki.centos.org/TipsAndTricks/SshTips/JumpHost
+
+	Some more helpful links:
+
+	- https://wiki.centos.org/QaWiki/CI/
+	- http://wiki.centos.org/QaWiki/PubHardware
+	- http://wiki.centos.org/QaWiki/CI/Duffy
+
+	Be sure to subscribe to the ci-users mailing list:
+	https://lists.centos.org/mailman/listinfo/ci-users
+
+
+	Cheers!
+
+	--
+	Brian Stinson
+	CentOS Infrastructure Team
+
+snippet notify
+
+	Greetings!
+
+	We have been working on a strategy over the past few months to provide
+	centralized authentication to the various services that make up CBS. We chose to
+	investigate, test, and deploy FAS (https://fedorahosted.org/fas/) developed by
+	the Fedora Project. FAS will model user/group memberships for the Special
+	Interest Groups, and will manage your user certificate which identifies you to
+	Koji and other services.
+
+	CBS will migrate the authentication backend to FAS on 03 December, 2015 and will
+	stop accepting your old accounts/certificates. You are receiving this email
+	because you have an active account in CBS and will need to register with the
+	same username in FAS to maintain your access. You may register any time before
+	December 3rd at https://accounts.centos.org but we suggest you do so as soon as
+	possible.
+
+	We are also shipping a package (centos-packager) to manage the koji
+	profile, and add a few tools for retrieving your user certificate. 
+
+	Generating your user certificate
+	================================
+	1.) Sign up for your account
+	2.) `yum install centos-packager`
+	3.) `centos-cert -u <your_fas_username> -n`
+
+	You will find instructions for generating your certificate bundle, and
+	more information about the centos-cert utility at
+	https://wiki.centos.org/HowTos/CentosPackager
+
+	NOTE: This certificate will not be active until December 3rd, be sure to
+	keep your old certificate bundle around until then. 
+
+	Building in CBS from now until December 3rd
+	===========================================
+	Continue using the instructions emailed to you with your certificate bundle when
+	you signed up for your account. Generally the recommended workflow was to create
+	a 'centos' koji profile, you may continue to use this profile until December
+	3rd.
+
+	koji -p centos list-tagged bananas7-testing
+
+	Building in CBS after December 3rd
+	==================================
+	Going forward we are shipping a profile called 'cbs' in centos-packager. You may
+	use '/usr/bin/cbs' wherever you would call koji to activate this profile, or
+	continue using the -p option.
+
+	Example:
+	cbs list-tagged bananas7-testing
+
+	is equivalent to
+
+	koji -p cbs list-tagged bananas7-testing
+
+	If there are any questions, please let us know or stop by #centos-devel
+	on freenode
+
+	Cheers!
+
+	--
+	Brian Stinson
+	The CentOS CBS/Infrastructure Team
+
+snippet fosdem
+	Greetings!
+
+	We are pleased to inform you that your talk ${1} has been accepted for the
+	Distributions Devroom. You are scheduled to speak at ${2}
+
+	To confirm our schedule we need some final actions on your part:
+	- Log into Pentabarf and confirm that you have an appropriate description and
+	  abstract for your talk
+	- Set the 'Progress' attribute to 'Reconfirmed' (that will finalize this on the
+	  schedule)
+
+	If there are any questions, please let us know
+	(distributions-devroom@lists.fosdem.org) or by replying to this email.
+
+	Cheers!
+
+	--
+	Brian Stinson
+	On Behalf of the FOSDEM Distributions Devroom Program Team
